@@ -26,6 +26,8 @@ If that runs successfully, you can validate internet connectivity by running the
 
 That should pull an image and then create a container that shows "Hello from Docker!" along with some other text, suggestions and alternate commands.
 
+One other requirement worth mentioning is a general, functional knowledge of the operating system you'll be using in the class. We won't be teaching "Computing 101." It's also going to be assumed that you have some knowledge of what a data platform is, databases, and general data management. The purpose of the class is to introduce a new data platform, PostgreSQL, not teach the fundamentals of databases and data management.
+
 There are no other requirements at this time, in terms of software or hardware. The majority of commands in this lesson will be run from the command line on whatever operating system and hardware you choose to use.
 
 I do recommend using VSCode for the lessons. It has a very tight integration with source control, making it easier to get the project locally. It can also very easily show you the markdown files all lesson plans are in using the supplied formatting (CTL+SHIFT+V/CMD+SHIFT+V to enable or disable markdown formatting). However, that's only a suggestion.
