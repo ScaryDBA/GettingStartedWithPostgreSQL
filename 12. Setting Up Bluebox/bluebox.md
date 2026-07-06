@@ -1,6 +1,6 @@
 # Setting up Bluebox
 
-Ryan Booz created a fantastic PostgreSQL sample database, Bluebox. It represents a DVD rental kiosk (similar to the real one in the US, Redbox) and has a very sophisticated set of real data, tables, extensions and more. It's available as a dump that you can add to your own PostgreSQL cluster, or, it runs as a container. For our final lesson, we're going to go through the steps on setting this up. This lesson is considered optional, so don't feel like you have to do it. However, if you want a more complex system to learn on, Bluebox is the way to go. Future classes will be developed that go into more depth in PostgreSQL and those classes will use Bluebox.
+Ryan Booz created a fantastic PostgreSQL sample database, Bluebox. It represents a DVD rental kiosk (similar to the real one in the US, Redbox) and has a very sophisticated set of real data, tables, extensions and more. It's available as a dump that you can add to your own PostgreSQL cluster, or, it runs as a container. In the container, pg_cron (a scheduling utility) runs scripts that simulate a real load.  For our final lesson, we're going to go through the steps on setting this up. This lesson is considered optional, so don't feel like you have to do it. However, if you want a more complex system to learn on, Bluebox is the way to go. Future classes will be developed that go into more depth in PostgreSQL and those classes will use Bluebox.
 
 However, before we set up Bluebox, I want to show you how to clean up your containers, if you want to.
 
@@ -50,7 +50,7 @@ And that's all there is to it.
 
 ## Bluebox
 
-[The Bluebox repo is at this link.](https://github.com/ryanbooz/bluebox). You can, of course, follow the instructions there. However, I'll also walk you through the setup here. 
+[The Bluebox repo is at this link.](https://github.com/ryanbooz/bluebox-docker). You can, of course, follow the instructions there. However, I'll also walk you through the setup here. 
 
 First, whatever command line utility you're using, navigate to the folder where you're storing your git repositories. It will be the folder that this class is stored in. Once there, clone the Bluebox repository:
 
@@ -58,13 +58,13 @@ First, whatever command line utility you're using, navigate to the folder where 
 git clone https://github.com/ryanbooz/bluebox-docker.git
 ```
 
-This will take several minutes and use up about X amount of storage. Once it's done, change to the `bluebox-docker` folder.
+This will take several minutes and use up about 338mb amount of storage. Once it's done, change to the `bluebox-docker` folder.
 
 ```bash
 cd bluebox-docker
 ```
 
-Then, it's easy. Ryan included a batch command:
+Then, it's easy. Ryan included a shell script:
 
 ```bash
 ./start.sh
@@ -89,10 +89,10 @@ Then, it will download the docker image, start the container, and load the datab
 
 When you're done, you'll have a running container with Bluebox in it. The roles for connecting are as follows:
 
-| User | Password | Purpose |
+| Role | Password | Purpose |
 | --- | --- | --- |
 | bb_app | app_password | Application queries |
-| bb-admin | admin_password | Schema admin |
+| bb_admin | admin_password | Schema admin |
 | postgres | password | Superuser (use sparingly!) |
 
 Ryan's script even helpfully pops out a psql connection string:
