@@ -8,7 +8,7 @@ The goal for Class #1 is simple, get PostgreSQL up and running in the fastest, e
 
 You must have your own hardware. None will be provided at the in-person events.
 
-Please download a copy of this repository to your machine. Lessons assume you have the code locally.
+Please download a copy of this repository to your machine (or in git terms, clone the repository). Lessons assume you have the code locally.
 
 You must be running an operating system capable of running Docker containers. Red Hat and Fedora have Podman built in, so nothing you need to do there. Debian, Ubuntu or Raspbian will require an engine be installed such as Podman or the Docker Engine. For Windows, you will need to make virtualization possible on your latp by first installing wsl. After that, you can install Podman Desktop, Rancher Desktop or Docker Desktop. For a Mac, you have a set of choices, Podman or Podman Desktop, Colima, Docker Desktop for Mac, Rancher Desktop.
 
@@ -32,6 +32,11 @@ There are no other requirements at this time, in terms of software or hardware. 
 
 I do recommend using VSCode for the lessons. It has a very tight integration with source control, making it easier to get the project locally. It can also very easily show you the markdown files all lesson plans are in using the supplied formatting (CTL+SHIFT+V/CMD+SHIFT+V to enable or disable markdown formatting). However, that's only a suggestion.
 
+You must have:
+- your own hardware 
+- git
+- app that runs Docker containers
+
 ## Class Plan
 
 Each lesson within the class will be placed within a folder, ordered and labeled as follows:
@@ -46,7 +51,7 @@ Each lesson within the class will be placed within a folder, ordered and labeled
 8. Creating Tables
 9. Adding Data to Tables
 10. Querying PostgreSQL
-11. Removing Containers
+11. Modifying Data
 12. Setting up BlueBox
 
 Within each folder will be a markdown file (`*.md`) for the lesson itself as well as seperate files for the CLI commands (`*.sh`) for that lesson, and any SQL commands (`*.sql`) for that lesson. Later classes and lessons may have additional files within the lesson folders.

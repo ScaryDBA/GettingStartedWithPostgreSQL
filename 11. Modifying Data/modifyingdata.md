@@ -1,6 +1,6 @@
 # Modifying Data in PostgreSQL
 
-I picked the order for the different kinds of queries in PostgreSQL with some forethought. I put the `INSERT` statement first so that we could generate data for all the other lessons. Then, I skipped over the other kinds of data manipulation to move on to querying through the `SELECT` statement. I did this for one very important reason, you need to understand the `WHERE` clause to use `UPDATE` and `DELETE`. I simply felt explaining how you filtered data for a `SELECT` statement was a logical progression. Then, with the `WHERE` cluase in hand, we could proceed on to making changes to our data.
+I picked the order for the different kinds of queries in PostgreSQL with some forethought. I put the `INSERT` statement first so that we could generate data for all the other lessons. Then, I skipped over the other kinds of data manipulation to move on to querying through the `SELECT` statement. I did this for one very important reason, you need to understand the `WHERE` clause to use `UPDATE` and `DELETE`. I simply felt explaining how you filtered data for a `SELECT` statement was a logical progression. Then, with the `WHERE` clause in hand, we could proceed on to making changes to our data.
 
 Let's make sure we're connected to psql before we start:
 
@@ -41,7 +41,7 @@ WHERE
 	callsign = 'VK39AA';
 ```
 
-That's largely it when it comes to `UPDATE`. One more thing to know though, you can add a `FROM` clause to the query. In the `FROM` clause, you can then `JOIN` to multiple tables. This is done in order to preform an `UPDATE` based on other data within the database. You're still only, ever, updating a single table at a time though. In that case, you can also use aliases for the table names, including the one being updated.
+That's largely it when it comes to `UPDATE`. One more thing to know though, you can add a `FROM` clause to the query. In the `FROM` clause, you can then `JOIN` to multiple tables. This is done in order to perform an `UPDATE` based on other data within the database. You're still only, ever, updating a single table at a time though. In that case, you can also use aliases for the table names, including the one being updated.
 
 Let's remove data.
 
@@ -52,7 +52,7 @@ Before we remove data, let's add a couple of rows, just so we can remove them la
 ```sql
 INSERT
 	INTO
-	antenna 
+	gear.antenna 
 (antenna_name)
 VALUES
 ('End fed half wave'),
@@ -65,7 +65,7 @@ Like `UPDATE`, `DELETE` is a single table operation. The syntax is quite simple 
 ```sql
 DELETE
 FROM
-	antenna
+	gear.antenna
 WHERE
 	antenna_name = 'Fan';
 ```
@@ -81,7 +81,7 @@ What if we wanted to get rid of the very first row in the `antenna` table? Here'
 ```sql
 DELETE
 FROM
-	antenna 
+	gear.antenna 
 WHERE
 	antenna_id = 1;
 ```
@@ -100,7 +100,7 @@ Let's run one more `DELETE` statement:
 ```sql
 DELETE
 FROM
-	antenna
+	gear.antenna
 WHERE
 	antenna_id > 5;
 ```
@@ -115,6 +115,6 @@ I just wanted you to see more than one row affected.
 
 You can reference other tables in a `DELETE` statement, but it's through the `USING` clause. However, as before, you're still only, ever, deleting from a single table. The other tables would be to provide a more sophisticated filtering mechanism based on data in the database. 
 
-One final note on `UPDATE` and `DELETE`. In PostgreSQL, by default, when you modify or remove a row, you're not really doing either. In the case of an `UPDATE`, what happens is that the previous row is marked as logically deleted and a new row is inserted into the table. No physical delete occurs. Same thing with the `DELETE` statement. The row in question is logically deleted. This is all a part of the Multi-Value Concurrency Control (MVCC), the mechanism within Postgres that makes it so that readers seldom block writers and writers seldom block readers. A process called the vaccuum will come along and clean up the logically deleted rows, ultimately removing them from the system. The behaviors and management of the MVCC and vaccuum are extremely detailed. We won't cover them here. However, I think it's good information to have in order to better learn how PostgreSQL works.
+One final note on `UPDATE` and `DELETE`. In PostgreSQL, by default, when you modify or remove a row, you're not really doing either. In the case of an `UPDATE`, what happens is that the previous row is marked as logically deleted and a new row is inserted into the table. No physical delete occurs. Same thing with the `DELETE` statement. The row in question is logically deleted. This is all a part of the Multi-Version Concurrency Control (MVCC), the mechanism within Postgres that makes it so that readers seldom block writers and writers seldom block readers. A process called the vacuum will come along and clean up the logically deleted rows, ultimately removing them from the system. The behaviors and management of the MVCC and vacuum are extremely detailed. We won't cover them here. However, I think it's good information to have in order to better learn how PostgreSQL works.
 
 We have one more, somewhat optional lesson on preparing you for further learning in PostgreSQL, setting up the BlueBox database.

@@ -19,7 +19,7 @@ WHERE
 --adding data to be deleted
 INSERT
 	INTO
-	antenna 
+	gear.antenna
 (antenna_name)
 VALUES
 ('End fed half wave'),
@@ -29,21 +29,21 @@ VALUES
 -- Deleting data from the antenna table
 DELETE
 FROM
-	antenna
+	gear.antenna
 WHERE
 	antenna_name = 'Fan';
 
--- Generating an foreign key error
+-- Generating a foreign key error
 DELETE
 FROM
-	antenna 
+	gear.antenna
 WHERE
 	antenna_id = 1;
 
 -- Deleting multiple rows from the antenna table
 DELETE
 FROM
-	antenna
+	gear.antenna
 WHERE
 	antenna_id > 5;
 
