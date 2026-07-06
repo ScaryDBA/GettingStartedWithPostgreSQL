@@ -4,7 +4,7 @@ INSERT INTO gear.radio
 VALUES
 ('Maverick','BridgeCom Systems'),
 ('DM32-UV','Baofeng'),
-('FT3D','Yeasu');
+('FT3D','Yaesu');
 
 -- Insert every radio paired with every antenna.
 INSERT INTO gear.radio_antenna

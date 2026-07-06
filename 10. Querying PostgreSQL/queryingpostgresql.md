@@ -1,6 +1,6 @@
-# Retrieving Data From PostreSQL
+# Retrieving Data From PostgreSQL
 
-Now that there is data in the tables, we can proceed to query that data. We'll walk through several different queries, showing a few of the distinctions in how PostgreSQL queries operate. Obviously, this is not going to be a complete less on querying Postgres, but just an introduction to the fundamentals.
+Now that there is data in the tables, we can proceed to query that data. We'll walk through several different queries, showing a few of the distinctions in how PostgreSQL queries operate. Obviously, this is not going to be a complete lesson on querying Postgres, but just an introduction to the fundamentals.
 
 Before we start querying, be sure you're logged in to `psql` as the role `radiodev`
 
@@ -16,7 +16,7 @@ Postgres has fairly strict adherence to the ANSI SQL standard. That standard inc
 SELECT * FROM radio;
 ```
 
-The `*` retreives all columns. You have to define the tables you are accessing through the FROM clause of the query. However, this is actually a poor way to write queries. First, and most importantly, I didn't define the schema. It happens that the `search_path` we defined back in Lesson 7 put the `gear` schema first, so the correct table is found. Next, the use of `*` is considered a bad practice because you're not controlling specifically which columns you're interested in, and the order of those columns. A better way to write the same query would be this:
+The `*` retrieves all columns. You have to define the tables you are accessing through the FROM clause of the query. However, this is actually a poor way to write queries. First, and most importantly, I didn't define the schema. It happens that the `search_path` we defined back in Lesson 7 put the `gear` schema first, so the correct table is found. Next, the use of `*` is considered a bad practice because you're not controlling specifically which columns you're interested in, and the order of those columns. A better way to write the same query would be this:
 
 ```sql
 SELECT
@@ -35,14 +35,14 @@ SELECT radio_id,radio_name,brand FROM gear.radio;
 
 It's just more difficult to read is all.
 
-The output, from any of the three queries defined so far,looks like this:
+The output, from any of the three queries defined so far, looks like this:
 
 ```text
  radio_id | radio_name |       brand       
 ----------+------------+-------------------
         1 | Maverick   | BridgeCom Systems
         2 | DM32-UV    | Baofeng
-        3 | FT3D       | Yeasu
+        3 | FT3D       | Yaesu
 (3 rows)
 ```
 
@@ -90,7 +90,7 @@ Resulting in:
  Hawkins
 ```
 
-You'll notice that unlike the integer value of `1` up above, for the strings, we've used a single quote around the string. This is how Postgres seperates this from another object or function name. The other logical operators are `AND` and `NOT`. With these you can make more and more complex queries. However, before we keep going on that, let's add more tables to our queries through the JOIN operator.
+You'll notice that unlike the integer value of `1` up above, for the strings, we've used a single quote around the string. This is how Postgres separates this from another object or function name. The other logical operators are `AND` and `NOT`. With these you can make more and more complex queries. However, before we keep going on that, let's add more tables to our queries through the JOIN operator.
 
 ## JOIN
 
@@ -112,7 +112,7 @@ WHERE
 	radio.radio_id = 1;
 ```
 
-Several points to take from this. We're supplying the table name for each column now. This has to happen because you'll notice, two tables contain a column `radio_id`, `radio` and `radio_antenna`, and two tables contain a `antenna_id` column, `antenna` and `radio_antenna`. We've added two more works to the query language, `JOIN` and `ON`. `JOIN` is shortened from `INNER JOIN`. The `INNER` is syntatic sugar and not really needed. Postgres supports `LEFT` and `RIGHT` joins as well. You can simply use `LEFT JOIN` instead of the more traditional `LEFT OUTER JOIN`, again, eliminating syntactic sugar. `JOIN` is how you tell which tables you're going to add to the query. Then, `ON` is used to define the criteria for joining between the tables. In our case, we used the primary key from one table to join to the foreign key in the other.
+Several points to take from this. We're supplying the table name for each column now. This has to happen because you'll notice, two tables contain a column `radio_id`, `radio` and `radio_antenna`, and two tables contain a `antenna_id` column, `antenna` and `radio_antenna`. We've added two more words to the query language, `JOIN` and `ON`. `JOIN` defaults to `INNER JOIN`. The `INNER` is syntactic sugar and not really needed. Postgres supports `LEFT` and `RIGHT` joins as well. You can simply use `LEFT JOIN` instead of the more traditional `LEFT OUTER JOIN`, again, eliminating syntactic sugar. A `LEFT` or `RIGHT` join will return NULL values on non-matching rows.  `JOIN` is how you tell which tables you're going to add to the query. Then, `ON` is used to define the criteria for joining between the tables. In our case, we used the primary key from one table to join to the foreign key in the other.
 
 To my eye, that query is somewhat hard to read due to all the table names. This isn't unusual. PostgreSQL supports the use of aliases. If I wanted to see my radio contacts, we would query it like this:
 
