@@ -1,4 +1,4 @@
-## Adding Data To Postgresql
+# Adding Data To Postgresql
 
 With tables in place, we can now introduce data into our PostgreSQL databases. I want to introduce a few manual insert statements, just to show some of the behaviors. These scripts will be in `addingdata_manual.sql` However, most of the data will get added by running one script, `addingdata.sql`.
 
