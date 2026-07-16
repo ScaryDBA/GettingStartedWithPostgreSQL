@@ -36,6 +36,8 @@ There are no other requirements at this time, in terms of software or hardware. 
 
 I do recommend using VSCode for the lessons. It has a very tight integration with source control, making it easier to get the project locally. It can also very easily show you the markdown files all lesson plans are in using the supplied formatting (CTL+SHIFT+V/CMD+SHIFT+V to enable or disable markdown formatting). However, that's only a suggestion.
 
+This class is subject to change without notice. However, since we're in Github, you'll always be able to see the history of changes.
+
 You must have:
 - your own hardware 
 - git
