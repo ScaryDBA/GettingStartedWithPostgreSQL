@@ -6,6 +6,14 @@ The goal for Class #1 is simple, get PostgreSQL up and running in the fastest, e
 
 ## Requirements
 
+You must have:
+- your own hardware 
+- git
+- a local copy of this repository
+- an app that runs Docker containers
+
+Let's talk about these requirements in a little more detail.
+
 You must have your own hardware. None will be provided at the in-person events.
 
 Please download a copy of this repository to your machine (or in git terms, clone the repository). Lessons assume you have the code locally. The command is:
@@ -14,7 +22,7 @@ Please download a copy of this repository to your machine (or in git terms, clon
 git clone https://github.com/ScaryDBA/GettingStartedWithPostgreSQL.git
 ```
 
-You must be running an operating system capable of running Docker containers. Red Hat and Fedora have Podman built in, so nothing you need to do there. Debian, Ubuntu or Raspbian will require an engine be installed such as Podman or the Docker Engine. For Windows, you will need to make virtualization possible on your latp by first installing wsl. After that, you can install Podman Desktop, Rancher Desktop or Docker Desktop. For a Mac, you have a set of choices, Podman or Podman Desktop, Colima, Docker Desktop for Mac, Rancher Desktop.
+You must be running an operating system capable of running Docker containers. Red Hat and Fedora have Podman built in, so nothing you need to do there. Debian, Ubuntu or Raspbian will require an engine be installed such as Podman or the Docker Engine. For Windows, you will need to make virtualization possible on your latp by first installing wsl. Your Windows laptop may also require a BIOS update to run virtualization. After that, you can install Podman Desktop, Rancher Desktop or Docker Desktop. For a Mac, you have a set of choices, Podman or Podman Desktop, Colima, Docker Desktop for Mac, Rancher Desktop.
 
 You will have to be able to run a docker container to take part in this lesson. This lesson will not include how to set that up. We're going to assume you already have that in place.
 
@@ -23,7 +31,7 @@ During the initial "pull" part of the lessons, we'll also require internet conne
 You can validate that you can run Docker commands by running the following:
 `docker info`
 
-If you're running Podman you can substitute `podman` for `docker` and otherwise run all commands the same way. Running Rancher Desktop or Colima, you can either run `docker` commands or you can run `nerdctl` commands, your choice.
+If you're running Podman you can substitute `podman` for `docker` and otherwise run all commands the same way. Running Rancher Desktop or Colima, you can either run `docker` commands or you can run `nerdctl` commands, your choice. Just know that we'll supply `docker` commands and you have to change them for your own syntax.
 
 If that runs successfully, you can validate internet connectivity by running the following:
 `docker run hello-world`
@@ -37,11 +45,6 @@ There are no other requirements at this time, in terms of software or hardware. 
 I do recommend using VSCode for the lessons. It has a very tight integration with source control, making it easier to get the project locally. It can also very easily show you the markdown files all lesson plans are in using the supplied formatting (CTL+SHIFT+V/CMD+SHIFT+V to enable or disable markdown formatting). However, that's only a suggestion.
 
 This class is subject to change without notice. However, since we're in Github, you'll always be able to see the history of changes.
-
-You must have:
-- your own hardware 
-- git
-- app that runs Docker containers
 
 ## Class Plan
 
