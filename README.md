@@ -8,7 +8,11 @@ The goal for Class #1 is simple, get PostgreSQL up and running in the fastest, e
 
 You must have your own hardware. None will be provided at the in-person events.
 
-Please download a copy of this repository to your machine (or in git terms, clone the repository). Lessons assume you have the code locally.
+Please download a copy of this repository to your machine (or in git terms, clone the repository). Lessons assume you have the code locally. The command is:
+
+```bash
+git clone https://github.com/ScaryDBA/GettingStartedWithPostgreSQL.git
+```
 
 You must be running an operating system capable of running Docker containers. Red Hat and Fedora have Podman built in, so nothing you need to do there. Debian, Ubuntu or Raspbian will require an engine be installed such as Podman or the Docker Engine. For Windows, you will need to make virtualization possible on your latp by first installing wsl. After that, you can install Podman Desktop, Rancher Desktop or Docker Desktop. For a Mac, you have a set of choices, Podman or Podman Desktop, Colima, Docker Desktop for Mac, Rancher Desktop.
 
