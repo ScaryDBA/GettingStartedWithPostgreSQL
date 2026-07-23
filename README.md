@@ -1,6 +1,6 @@
 # Getting Started With PostgreSQL
 
-This is a set of hands on labs for getting started with PostgreSQL. These are meant to be proctored classes given in a live, in-person environment. However, I will strive to make the documentation and scripts sufficiently clear that you could walk through the classes on your own. This class will be part one of a what will likely become a multi-part lesson plan that will provide four, two-hour long lessons on PostgreSQL to make sets of stand-alone lessons, or, an all-day hands-on workshop. Each class then will build on the classes that came before it.
+This is a set of hands on labs for getting started with PostgreSQL. These are meant to be proctored classes given in a live, in-person environment aimed at the IT person who wishes to add Postgres to their existing skill set. However, I will strive to make the documentation and scripts sufficiently clear that you could walk through the classes on your own. This class will be part one of a what will likely become a multi-part lesson plan that will provide four, two-hour long lessons on PostgreSQL to make sets of stand-alone lessons, or, an all-day hands-on workshop. Each class then will build on the classes that came before it.
 
 The goal for Class #1 is simple, get PostgreSQL up and running in the fastest, easiest way. Then, learn how to work within PostgreSQL to create databases and the objects that live within them. The two easiest ways to get started working in PostgreSQL are to either use containers, or create an account with a cloud provider. In this case, we'll be using containers.
 
@@ -11,6 +11,7 @@ You must have:
 - git
 - a local copy of this repository
 - an app that runs Docker containers
+- a general understanding of data and data platforms
 
 Let's talk about these requirements in a little more detail.
 
