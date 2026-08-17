@@ -1,10 +1,10 @@
 ## Copy the file from the lesson to the volume directory on your machine
 ## Linux/MacOS
 
-cp "5. Creating a Role/creatingrole.sql" /home/user/bu
+cp "05. Creating a Role/creatingrole.sql" /home/user/bu
 
 ## Windows/Powershell
-Copy-Item "5. Creating a Role\creatingrole.sql" C:\Users\grant\bu
+Copy-Item "05. Creating a Role\creatingrole.sql" C:\Users\grant\bu
 
 
 ## Validate that the file is in the container volume directory
@@ -25,7 +25,7 @@ psql -d postgres -h localhost -U postgres -f "/var/lib/postgresql/bu/creatingrol
 exit
 
 ## copy the file
-cp "5. Creating a Role/creatingrolevalidation.sql" /home/user/bu
+cp "05. Creating a Role/creatingrolevalidation.sql" /home/user/bu
 
 ## go back into bash
 docker exec -it StartingPostgreSQL "bash"
