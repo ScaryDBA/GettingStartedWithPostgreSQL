@@ -9,7 +9,7 @@ Older versions of PostgreSQL don't have roles, but instead have users. The `CREA
 Instead of typing in psql or copying and pasting into it, this time, we'll let psql run a script for us. Externally, in your operating system, we're going to copy the file `creatingrole.sql` into the volume we created with the container. In Linux, you can use the Files gui, or issue a command similar to the following:
 
 ```bash
-cp "5. Creating a Role/creatingrole.sql" /mnt/c/Users/grant/bu
+cp "5. Creating a Role/creatingrole.sql" /home/user/bu
 ```
 
 If you're in Windows and not running through WSL, use File Explorer or a command similar to the following:
@@ -67,7 +67,7 @@ I'm going to leave bash in order to be operating within my OS. I'll then use the
 exit
 
 ## copy the file
-cp "5. Creating a Role/creatingrolevalidation.sql" /mnt/c/Users/grant/bu
+cp "5. Creating a Role/creatingrolevalidation.sql" /home/user/bu
 
 ## go back into bash
 docker exec -it StartingPostgreSQL "bash"
