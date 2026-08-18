@@ -1,3 +1,9 @@
+/*
+These are the commands we're running through psql. I've included them here
+so you can experiment with them later. Scroll down past the comment block
+for the next steps in the lesson.
+
+
 --Create a database using defaults
 CREATE DATABASE my_first_db;
 
@@ -31,7 +37,7 @@ WHERE
 
 --Creating the ham_shack database
 CREATE DATABASE ham_shack;
-
+*/
 
 
 --Checking connection info
@@ -50,3 +56,9 @@ WHERE
 
 --Disconnect from psql
 \q
+
+/*
+And yes, if you're proceeding to the next lesson, you
+don't need to disconnect here. I'm just trying to
+help you build muscle memory with the commands. 
+*/
