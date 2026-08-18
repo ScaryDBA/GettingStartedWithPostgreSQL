@@ -35,5 +35,7 @@ psql -d postgres -h localhost -U postgres -f "/var/lib/postgresql/bu/creatingrol
 
 
 ## Testing the role
-
 psql -d postgres -h localhost -U radiodev -c "\conninfo"
+
+## Testing the role through a SQL command in creatingrole.sql
+psql -d postgres -h localhost -U radiodev
