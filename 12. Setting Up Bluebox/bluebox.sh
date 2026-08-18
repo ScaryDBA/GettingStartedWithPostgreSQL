@@ -1,3 +1,10 @@
+/* Purely optional and informational. 
+Only stop and remove the containers if you're truly done 
+with them. Just stopping the container will reduce resource
+use on your machine. Removing the container will free up some space. 
+Removing the image frees up even more space.
+*/
+
 ## Stop the container
 docker stop StartingPostgreSQL
 
