@@ -33,4 +33,4 @@ ALTER ROLE radiodev SET search_path TO "$user", gear, public;
 CREATE SCHEMA people;
 ALTER ROLE radiodev SET search_path TO "$user", gear, people, public;
 \q
-
+--in this instance, disconnecting is necessary in order to see the changes to the search_path for the role.
