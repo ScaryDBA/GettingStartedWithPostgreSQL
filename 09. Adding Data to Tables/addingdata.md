@@ -61,7 +61,7 @@ Let's exit interactive psql for the moment:
 \q
 ```
 
-Now, we'll go ahead and load data into the rest of the tables by running the `addingdata.sql` script mentioned earlier. First, we have to copy it to the container volume. As we did in Lesson 5, use the File app in Linxu, File Explorer in Windows, or issue a command line to copy the file. Once done, let's execute it through psql:
+Now, we'll go ahead and load data into the rest of the tables by running the `addingdata.sql` script mentioned earlier. First, we have to copy it to the container volume. As we did in Lesson 5, use the File app in Linux, File Explorer in Windows, or issue a command line to copy the file. Once done, let's execute it through psql:
 
 ```bash
 psql -d postgres -h localhost -U postgres -f "/var/lib/postgresql/bu/addingdata.sql"
