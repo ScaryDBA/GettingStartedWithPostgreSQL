@@ -25,7 +25,7 @@ PRIMARY KEY (operator_id));
 
 --Adding a primary key to the antenna table
 ALTER TABLE gear.antenna 
-ADD CONSTRAINT PRIMARY KEY (antenna_id);
+ADD CONSTRAINT antenna_pkey PRIMARY KEY (antenna_id);
 
 -- QSOs, radio contacts
 CREATE TABLE people.contact
