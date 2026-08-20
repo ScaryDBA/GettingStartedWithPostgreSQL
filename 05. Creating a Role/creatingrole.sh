@@ -4,7 +4,7 @@
 cp "05. Creating a Role/creatingrole.sql" /home/user/bu
 
 ## Windows/Powershell
-Copy-Item "05. Creating a Role\creatingrole.sql" C:\Users\grant\bu
+Copy-Item "05. Creating a Role\creatingrole.sql" C:\bu
 
 
 ## Validate that the file is in the container volume directory
