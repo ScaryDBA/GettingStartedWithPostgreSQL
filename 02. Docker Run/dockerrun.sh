@@ -2,14 +2,14 @@
 
 ## First, create a directory on your machine to host the PostgreSQL volume
 ## substitute the path with your own, but make sure to use an absolute path
-## Linux/MacOS
+## 1. Linux/MacOS
 mkdir -p /home/user/bu
 
-## Windows/Powershell
+## 1. Windows/Powershell
 mkdir C:/bu
 
 ## Creating a container
-## Linux/MacOS
+## 2. Linux/MacOS
 docker run -d --name StartingPostgreSQL \
     -p 5432:5432 \
     -e POSTGRES_PASSWORD=Some*Passw0rd \
@@ -25,16 +25,24 @@ docker run -d --name StartingPostgreSQL `
     -e POSTGRES_USER=postgres `
     postgres:latest
 
-## Checking thes status of the container
+## you'll see a long container ID indicating the container has been created successfully
+
+## 3. Checking thes status of the container
 docker ps -f 'name=StartingPostgreSQL'
 
-## stopping a container
+## you'll see a table that looks something like this:
+##CONTAINER ID   IMAGE             COMMAND                  CREATED          STATUS          PORTS                                       NAMES
+##fbaeeca18f87   postgres:latest   "docker-entrypoint.s…"   52 seconds ago   Up 52 seconds   0.0.0.0:5432->5432/tcp, :::5432->5432/tcp   StartingPostgreSQL
+
+## 4. stopping a container
 docker stop StartingPostgreSQL
+
+## you'll see the name of the container stopped
 
 ## starting a container
 docker start StartingPostgreSQL
 
-
+## you'll see the name of the container started
 
 
 ## In case of problems, this will stop and remove the container
